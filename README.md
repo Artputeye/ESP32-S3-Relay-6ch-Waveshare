@@ -2,7 +2,7 @@
 
 # ESP32-S3 Relay 6CH
 
-**ควบคุมรีเลย์ 6 ช่องบนบอร์ด Waveshare ESP32-S3 ผ่านเว็บและ Home Assistant**
+**Control six relays on the Waveshare ESP32-S3 board from a web interface or Home Assistant.**
 
 ![Platform](https://img.shields.io/badge/Platform-ESP32--S3-blue)
 ![Framework](https://img.shields.io/badge/Framework-Arduino-00979D)
@@ -10,103 +10,103 @@
 
 </div>
 
-เฟิร์มแวร์สำหรับบอร์ด **Waveshare ESP32-S3-Relay-6CH** มีหน้าเว็บสำหรับควบคุมและตั้งค่าอุปกรณ์ รองรับ MQTT และ Home Assistant auto-discovery พร้อมอัปเดตเฟิร์มแวร์ผ่าน OTA
+Firmware for the **Waveshare ESP32-S3-Relay-6CH** board. It provides a web interface for relay control and device configuration, MQTT connectivity with Home Assistant auto-discovery, and OTA updates.
 
-## ✨ ความสามารถ
+## Features
 
-- ควบคุมรีเลย์ 6 ช่องจากหน้าเว็บ พร้อมแสดงสถานะปัจจุบัน
-- ตั้งชื่ออุปกรณ์และชื่อเรียกแต่ละช่องได้
-- เชื่อมต่อ Wi-Fi ได้ทั้งโหมด Access Point และ Station พร้อมเลือก DHCP หรือ Static IP
-- เชื่อมต่อ MQTT broker และประกาศอุปกรณ์เข้า Home Assistant ด้วย MQTT Discovery
-- แสดงข้อมูล IP, MAC, uptime และสัญญาณ Wi-Fi ใน Home Assistant
-- อัปเดตเฟิร์มแวร์และไฟล์หน้าเว็บใน LittleFS ผ่าน OTA
-- เสิร์ฟหน้าเว็บและเก็บการตั้งค่าบนอุปกรณ์ด้วย LittleFS
+- Control all six relays from the web interface and view their current states.
+- Set a device name and individual names for each relay.
+- Connect to Wi-Fi in Access Point or Station mode, using DHCP or a static IP.
+- Connect to an MQTT broker and automatically discover the device in Home Assistant.
+- Publish IP address, MAC address, uptime, and Wi-Fi signal information to Home Assistant.
+- Update firmware and LittleFS web files over the air.
+- Serve the web interface and store device settings using LittleFS.
 
-## 🧰 ฮาร์ดแวร์และเครื่องมือ
+## Hardware and tools
 
-- บอร์ด Waveshare ESP32-S3-Relay-6CH (ESP32-S3, Flash 8 MB)
-- คอมพิวเตอร์ที่ติดตั้ง [Visual Studio Code](https://code.visualstudio.com/) และ [PlatformIO IDE](https://platformio.org/install/ide?install=vscode)
-- เครือข่าย Wi-Fi 2.4 GHz
-- MQTT broker สำหรับใช้งาน MQTT หรือ Home Assistant
-- สาย USB ที่รองรับการส่งข้อมูล
+- Waveshare ESP32-S3-Relay-6CH board (ESP32-S3, 8 MB flash)
+- [Visual Studio Code](https://code.visualstudio.com/) with the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode)
+- A 2.4 GHz Wi-Fi network
+- An MQTT broker for MQTT or Home Assistant integration
+- A USB data cable
 
-## 🚀 เริ่มต้นใช้งาน
+## Getting started
 
-### 1. เปิดโปรเจกต์
+### 1. Open the project
 
-Clone repository แล้วเปิดโฟลเดอร์โปรเจกต์ด้วย VS Code:
+Clone the repository and open the project folder in VS Code:
 
 ```bash
 git clone https://github.com/Artputeye/ESP32-S3-Relay-6ch-Waveshare.git
 ```
 
-รอให้ PlatformIO ติดตั้งแพลตฟอร์มและไลบรารีตาม `platformio.ini` จนครบ
+Wait for PlatformIO to install the platform and libraries listed in `platformio.ini`.
 
-### 2. Build และอัปโหลด
+### 2. Build and upload
 
-เชื่อมต่อบอร์ดผ่าน USB แล้วรันคำสั่งจาก PlatformIO Terminal ในโฟลเดอร์โปรเจกต์ (เปลี่ยน `COM3` ให้ตรงกับพอร์ตของบอร์ด):
+Connect the board over USB and run these commands from the PlatformIO Terminal in the project directory. Replace `COM3` with the board's serial port:
 
 ```bash
-# Build firmware
+# Build the firmware
 pio run -e esp32-s3-relay-6ch
 
-# อัปโหลด firmware
+# Upload the firmware
 pio run -e esp32-s3-relay-6ch -t upload --upload-port COM3
 
-# อัปโหลดหน้าเว็บและไฟล์ในโฟลเดอร์ data/ ไปยัง LittleFS
+# Upload the web interface and files in data/ to LittleFS
 pio run -e esp32-s3-relay-6ch -t uploadfs --upload-port COM3
 
-# เปิด Serial Monitor
+# Open the serial monitor
 pio device monitor -e esp32-s3-relay-6ch -b 115200 --port COM3
 ```
 
-อัปโหลดทั้ง **firmware** และ **LittleFS** เพื่อให้หน้าเว็บพร้อมใช้งาน
+Upload both the **firmware** and **LittleFS** image to make the web interface available.
 
-### 3. ตั้งค่าเครือข่าย
+### 3. Configure the network
 
-เมื่อยังไม่มีการตั้งค่าอุปกรณ์จะเริ่มในโหมด Access Point:
+If no network settings are available, the device starts in Access Point mode:
 
-1. เชื่อมต่อ Wi-Fi ชื่อ `ESP32-S3-Relay-6CH`
-2. เปิด `http://192.168.4.1`
-3. เข้าเมนู **Network** แล้วกรอก Wi-Fi, MQTT broker และค่าที่ต้องการ
-4. เลือกโหมด Wi-Fi และ DHCP หรือ Static IP จากนั้นกด **SAVE** อุปกรณ์จะรีสตาร์ตเพื่อใช้การตั้งค่าใหม่
-5. เมื่อเชื่อมต่อ Wi-Fi แล้ว ให้เปิดหน้าเว็บด้วย IP ที่แสดงใน Serial Monitor หรือในหน้าอุปกรณ์ของ Home Assistant
+1. Connect to the `ESP32-S3-Relay-6CH` Wi-Fi network.
+2. Open `http://192.168.4.1` in a browser.
+3. Open **Network** and enter your Wi-Fi and MQTT broker settings.
+4. Choose Wi-Fi mode and DHCP or static IP, then select **SAVE**. The device restarts to apply the settings.
+5. After it connects to Wi-Fi, open the web interface using the IP address shown in the Serial Monitor or Home Assistant.
 
-> **ความปลอดภัย:** รหัสผ่าน Access Point เริ่มต้นกำหนดไว้ในเฟิร์มแวร์ ควรเปลี่ยนค่าใน `src/network_manager.cpp` ก่อนใช้งานจริง และไม่ควรเปิดเผยข้อมูล Wi-Fi หรือ MQTT ใน repository สาธารณะ
+> **Security:** The Access Point password is defined in the firmware. Change it in `src/network_manager.cpp` before deployment, and do not publish Wi-Fi or MQTT credentials in a public repository.
 
-### 4. ควบคุมรีเลย์
+### 4. Control the relays
 
-เปิดหน้า **Relays** บนเว็บเพื่อสั่งเปิด/ปิดทั้ง 6 ช่อง หรือใช้ Home Assistant เมื่อเชื่อมต่อ MQTT broker สำเร็จ อุปกรณ์จะถูกค้นพบอัตโนมัติและแสดงเป็น switch 6 รายการ พร้อม sensor สำหรับ IP, MAC, uptime และ Wi-Fi signal
+Use the **Relays** page to switch any of the six channels on or off. After connecting to an MQTT broker, the device is automatically discovered by Home Assistant and appears as six switches, along with sensors for IP address, MAC address, uptime, and Wi-Fi signal.
 
-## ⚙️ การตั้งค่า
+## Configuration
 
-| เมนู | รายการที่ตั้งค่าได้ |
+| Page | Available settings |
 | --- | --- |
-| **Network** | Wi-Fi, โหมด AP/Station, DHCP/Static IP, Host Name และ MQTT broker |
-| **Setting** | ชื่ออุปกรณ์และชื่อเรียกรีเลย์แต่ละช่อง |
-| **OTA** | อัปโหลด Firmware หรือไฟล์ระบบ LittleFS |
+| **Network** | Wi-Fi, AP/Station mode, DHCP/static IP, host name, and MQTT broker |
+| **Setting** | Device name and individual relay names |
+| **OTA** | Upload firmware or LittleFS files |
 
-การตั้งค่าเครือข่ายและชื่ออุปกรณ์จะถูกบันทึกใน LittleFS บนบอร์ด ไม่ใช่ไฟล์ตั้งค่าที่ต้องแก้ในซอร์สโค้ด
+Network and device-name settings are stored in the board's LittleFS, rather than in source files that need to be edited manually.
 
-## 🧩 โครงสร้างโปรเจกต์
+## Project structure
 
 ```text
-src/          โค้ดเฟิร์มแวร์และการจัดการอุปกรณ์
-data/         หน้าเว็บ ไฟล์ JavaScript, CSS และรูปภาพสำหรับ LittleFS
-Json/         ตัวอย่างไฟล์ JSON สำหรับการตั้งค่า
-partitions/   ไฟล์ partition table
-platformio.ini การตั้งค่า PlatformIO, บอร์ด และไลบรารี
+src/           Firmware and device-management code
+data/          Web pages, JavaScript, CSS, and images for LittleFS
+Json/          JSON configuration files
+partitions/    Partition table files
+platformio.ini PlatformIO, board, and library configuration
 ```
 
-## 📌 รายละเอียดทางเทคนิค
+## Technical details
 
 - PlatformIO environment: `esp32-s3-relay-6ch`
 - Board: `esp32-s3-devkitc-1` / MCU: `esp32s3`
 - CPU: 240 MHz / Flash: 8 MB / Filesystem: LittleFS
-- Relay GPIO ตามลำดับช่อง 1–6: `1, 2, 41, 42, 45, 46`
-- Serial Monitor: 115200 baud
-- MQTT port เริ่มต้น: 1883
+- Relay GPIOs, channels 1-6: `1, 2, 41, 42, 45, 46`
+- Serial monitor: 115200 baud
+- Default MQTT port: 1883
 
-## 🔐 ก่อนเผยแพร่ repository
+## Before publishing
 
-อย่า commit รหัสผ่าน Wi-Fi, MQTT หรือข้อมูลส่วนตัวไว้ในไฟล์ตั้งค่า หากเคยเผยแพร่ credential ไปแล้ว ให้เปลี่ยนรหัสผ่านเหล่านั้น และตรวจสอบไฟล์ที่ถูกติดตามใน Git ก่อนเผยแพร่ repository
+Do not commit Wi-Fi passwords, MQTT credentials, or other private information in configuration files. If credentials have already been exposed, rotate them and review the files tracked by Git before publishing the repository.
